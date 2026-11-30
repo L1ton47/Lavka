@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LAVKA — міська пральня</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f9f8;--w:#fff;--ink:#17303b;--aq:#c3e6ee;--aq2:#e4f3f6;--lm:#f6e27a;--mu:#5d727b;--ln:#d3e0e3;--ac:#1d6f8c;--rd:#c4432f;--d:'Nunito','Arial Rounded MT Bold',sans-serif;--b:'Nunito Sans',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{margin:0;font:400 17px/1.6 var(--b);color:var(--ink);background:var(--bg);overflow-x:hidden}
+h1,h2,h3{font-family:var(--d);font-weight:800;margin:0;line-height:1.08;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4.8vw,54px)}
+p{margin:0}a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+section{padding:88px 0}
+.btn{display:inline-block;border:2px solid var(--ink);background:var(--lm);color:var(--ink);font:800 16px var(--d);padding:14px 28px;cursor:pointer;text-decoration:none;border-radius:99px;transition:background .2s,transform .2s}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.o{background:transparent}.btn.o:hover{background:var(--ink);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.stitch{border:2px dashed var(--ac);border-radius:14px;padding:6px;background:var(--w)}
+.stitch>div{border-radius:9px;background:var(--w)}
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(247,249,248,.95);border-bottom:1px solid var(--ln);padding-top:env(safe-area-inset-top,0px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px}
+.logo{font:900 27px var(--d);text-decoration:none;letter-spacing:-.03em}
+.logo i{font-style:normal;background:var(--lm);padding:0 5px;border-radius:6px}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-size:15px;font-weight:600;color:var(--mu)}nav a:hover{color:var(--ink)}
+.burger{display:none;width:44px;height:44px;border:2px solid var(--ink);border-radius:50%;background:none;cursor:pointer}
+/* hero */
+.hero{padding:122px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(38px,5.8vw,76px)}
+.hero p.l{margin:20px 0 26px;font-size:19px;color:var(--mu);max-width:460px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.tag{background:var(--w);border:2px dashed var(--ac);border-radius:6px;padding:30px 30px 26px;transform:rotate(2.5deg);box-shadow:0 0 0 8px var(--aq2);max-width:440px;margin:0 auto;position:relative}
+.tag::before{content:"";position:absolute;left:50%;top:-34px;width:2px;height:34px;background:var(--ac)}
+.tag .sy{display:flex;gap:10px;justify-content:space-between;margin-bottom:18px}
+.tag .sy svg{width:52px;height:52px}
+.tag h3{font-size:50px;letter-spacing:-.04em}
+.tag p{margin-top:10px;font-size:15px;color:var(--mu);border-top:1px solid var(--ln);padding-top:10px}
+.sym{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sym text{font:800 17px var(--d);fill:var(--ink);stroke:none;text-anchor:middle}
+/* services */
+.sv{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px;margin-top:38px}
+.sv>button{text-align:left;cursor:pointer;background:var(--w);padding:0;border:0}
+.sv>button:first-child{grid-row:span 2}
+.sv .stitch{height:100%;display:block}.sv .stitch>div{height:100%;padding:26px 24px;display:flex;flex-direction:column;gap:10px;transition:background .25s}
+.sv button:hover .stitch>div{background:var(--aq2)}
+.sv h3{font-size:25px}.sv p{color:var(--mu);font-size:15px}.sv b{margin-top:auto;font:800 15px var(--d);color:var(--ac)}
+/* care */
+#care{background:var(--aq2)}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:36px;align-items:start}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sg button{aspect-ratio:1;border:2px solid var(--ink);background:var(--w);border-radius:14px;cursor:pointer;display:grid;place-items:center;padding:8px;transition:background .2s}
+.sg button svg{width:100%;max-width:64px}
+.sg button[aria-pressed=true]{background:var(--lm)}
+.cd{background:var(--w);border:2px solid var(--ink);border-radius:18px;padding:28px}
+.cd svg{width:84px;height:84px}
+.cd h3{font-size:28px;margin:10px 0}
+.cd .row{padding:10px 0;border-top:1px solid var(--ln)}.cd .row span{display:block;font-size:13px;color:var(--mu)}
+/* process */
+.st{display:grid;grid-template-columns:repeat(4,1fr);margin-top:38px;position:relative}
+.st::before{content:"";position:absolute;left:0;right:0;top:25px;border-top:3px dashed var(--ac)}
+.st li{list-style:none;position:relative;padding:0 18px 0 0}
+.st i{width:52px;height:52px;border-radius:50%;background:var(--lm);border:2px solid var(--ink);display:grid;place-items:center;font:900 22px var(--d);font-style:normal;position:relative}
+.st h3{font-size:22px;margin:16px 0 6px}.st p{color:var(--mu);font-size:15px}
+.st ol{display:contents;margin:0;padding:0}
+/* prices */
+#prices{background:var(--w);border-top:1px solid var(--ln)}
+.pl{display:grid;grid-template-columns:1.5fr 1fr;gap:44px;margin-top:30px;align-items:start}
+.tb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tb button{border:2px solid var(--ink);background:transparent;padding:8px 18px;border-radius:99px;cursor:pointer;font-weight:700}
+.tb button[aria-pressed=true]{background:var(--ink);color:#fff}
+.sq{width:100%;padding:12px 16px;border:2px solid var(--ln);border-radius:99px;background:var(--bg);margin-bottom:14px}
+.ch{font:800 14px var(--d);color:var(--ac);margin:22px 0 4px}
+.it{display:grid;grid-template-columns:1fr auto 118px;gap:12px;align-items:center;padding:13px 0;border-bottom:1px dotted var(--ac)}
+.it strong{font-weight:600;display:block}.it small{color:var(--mu)}
+.it .p{font:800 17px var(--d);white-space:nowrap}
+.q{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.q button{width:34px;height:34px;border:2px solid var(--ink);background:var(--w);border-radius:50%;cursor:pointer;font-weight:800;line-height:1}
+.q button:hover:not(:disabled){background:var(--lm)}.q button:disabled{opacity:.3;cursor:default}
+.q b{min-width:20px;text-align:center;font-family:var(--d)}
+.rc{position:sticky;top:88px;background:var(--w);border:2px solid var(--ink);border-radius:6px;padding:26px 24px 22px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),96% 100%,92% calc(100% - 12px),88% 100%,84% calc(100% - 12px),80% 100%,76% calc(100% - 12px),72% 100%,68% calc(100% - 12px),64% 100%,60% calc(100% - 12px),56% 100%,52% calc(100% - 12px),48% 100%,44% calc(100% - 12px),40% 100%,36% calc(100% - 12px),32% 100%,28% calc(100% - 12px),24% 100%,20% calc(100% - 12px),16% 100%,12% calc(100% - 12px),8% 100%,4% calc(100% - 12px),0 100%)}
+.rc h3{font-size:24px;margin-bottom:12px}
+.rc .ln{display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:15px;border-bottom:1px dotted var(--ln)}
+.rc .em{color:var(--mu);padding:14px 0}
+.rc .tt{display:flex;justify-content:space-between;font:900 28px var(--d);padding:14px 0 6px}
+.opt{display:flex;gap:6px;margin:14px 0 4px;flex-wrap:wrap}
+.opt button{flex:1;border:2px solid var(--ink);background:transparent;padding:8px 10px;border-radius:12px;cursor:pointer;font-size:14px;font-weight:600}
+.opt button[aria-pressed=true]{background:var(--lm)}
+.lab{font-size:13px;color:var(--mu);margin-top:14px;display:block}
+.note{font-size:13px;color:var(--mu);margin-top:10px}
+.mb{display:none}
+/* special */
+.sp details{border-top:2px solid var(--ink)}.sp details:last-child{border-bottom:2px solid var(--ink)}
+.sp summary{cursor:pointer;padding:20px 4px;font:800 22px var(--d);list-style:none;display:flex;justify-content:space-between;gap:14px}
+.sp summary span{font:600 15px var(--b);color:var(--ac);white-space:nowrap}
+.sp details p{padding:0 4px 8px;color:var(--mu);max-width:620px}.sp .btn{margin:8px 4px 20px;padding:9px 20px;font-size:14px}
+/* faq */
+.faq{max-width:820px;margin-top:28px}
+.faq details{border-top:1px solid var(--ln)}.faq details:last-child{border-bottom:1px solid var(--ln)}
+.faq summary{cursor:pointer;padding:18px 4px;font:700 19px var(--d);list-style:none;display:flex;justify-content:space-between;gap:14px}
+.faq summary::after{content:"+";font-size:26px;line-height:1;color:var(--ac);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{padding:0 4px 18px;color:var(--mu);max-width:620px}
+/* order */
+#order{background:var(--aq)}
+.fm{display:grid;grid-template-columns:1fr 1.3fr;gap:50px}
+form{background:var(--w);border:2px solid var(--ink);border-radius:20px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+form .full{grid-column:1/-1}
+.f label{display:block;font-size:14px;color:var(--mu);margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;padding:12px 14px;border:2px solid var(--ln);border-radius:12px;background:var(--bg)}
+.f.bad input,.f.bad select{border-color:var(--rd);background:#fff3f0}
+.err{color:var(--rd);font-size:13px;min-height:16px;margin-top:3px}
+.sum{background:var(--bg);border-radius:12px;padding:14px 16px;font-size:15px;white-space:pre-line}
+.okm{display:none;background:#e0f5e9;border:2px solid #2c9d5f;border-radius:14px;padding:16px;font-size:15px}.okm.show{display:block}
+footer{background:var(--ink);color:#cfdde1;padding:60px 0 120px}
+.cgr{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px}
+footer h3{font:800 17px var(--d);color:#fff;margin-bottom:8px}
+footer table{border-collapse:collapse}footer td{padding:3px 22px 3px 0}footer tr.today{color:var(--lm);font-weight:700}
+.small{margin-top:30px;font-size:13px;opacity:.7}
+.st2{display:inline-flex;gap:8px;align-items:center;margin-top:10px;font-size:14px}.st2 i{width:10px;height:10px;border-radius:50%;background:#3ac47d}.st2.off i{background:#ee6a55}
+@media (max-width:900px){
+section{padding:60px 0}.burger{display:block}
+nav{position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--ln);max-height:0;overflow:hidden;transition:max-height .3s}nav.open{max-height:480px}
+nav ul{flex-direction:column;gap:0;padding:0 22px 10px}nav a{display:block;padding:13px 0;border-bottom:1px solid var(--ln);font-size:17px}
+.hero{padding-top:104px}
+.hero .wrap,.cg,.pl,.fm,.cgr,.sv{grid-template-columns:1fr;gap:28px}
+.sv>button:first-child{grid-row:auto}
+.tag{margin-top:34px;transform:rotate(1.5deg)}
+.st{grid-template-columns:1fr 1fr;row-gap:30px}.st::before{display:none}
+.rc{position:static}
+.it{grid-template-columns:1fr auto;gap:6px 12px}.it .q{grid-column:1/-1;justify-content:flex-start}
+form{grid-template-columns:1fr;padding:20px}
+.mb{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--ink);color:#fff;padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));align-items:center;justify-content:space-between;gap:12px;transform:translateY(110%);transition:transform .3s}
+.mb.on{transform:none}
+.mb b{font:900 22px var(--d)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#top" aria-label="Lavka, на початок">lav<i>ka</i></a>
+<nav id="nav" aria-label="Основна навігація"><ul><li><a href="#services">Послуги</a></li><li><a href="#care">Умови обробки</a></li><li><a href="#how">Як працює</a></li><li><a href="#prices">Ціни</a></li><li><a href="#special">Спеціальні</a></li><li><a href="#faq">FAQ</a></li><li><a href="#order">Замовлення</a></li></ul></nav>
+<a class="btn" href="#prices" style="padding:9px 20px;font-size:14px">Скласти замовлення</a>
+<button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav">☰</button>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<div>
+<h1>Пральня, куди можна віддати все: від сорочок до ковдр</h1>
+<p class="l">Забираємо, перемо, сушимо, прасуємо й повертаємо. Або приходьте самі: приймаємо щодня.</p>
+<div class="acts"><a class="btn" href="#prices">Скласти замовлення</a><a class="btn o" href="#care">Як читати бирки</a></div>
+<div class="st2" id="st2" role="status"><i></i><span id="stt"></span></div>
+</div>
+<div class="tag" aria-hidden="true"><div class="sy" id="tsy"></div><h3>lavka</h3><p>Склад: бавовна, льон, шовк, вовна.<br>Догляд: ми.</p></div>
+</div></div>
+
+<section id="services"><div class="wrap">
+<h2>Що ми робимо</h2>
+<div class="sv" id="sv"></div>
+</div></section>
+
+<section id="care"><div class="wrap">
+<h2>Умови обробки речей</h2>
+<p style="margin-top:14px;color:var(--mu);max-width:560px">Не впевнені, що означає символ на бирці? Натисніть на нього, і ми поясняємо, як обробимо річ.</p>
+<div class="cg"><div class="sg" id="sg" role="group" aria-label="Символи догляду"></div><div class="cd" id="cd" aria-live="polite"></div></div>
+</div></section>
+
+<section id="how"><div class="wrap">
+<h2>Як працює пральня</h2>
+<ol class="st" style="padding:0;margin:38px 0 0">
+<li><i>1</i><h3>Замовлення</h3><p>Складіть список на сайті або принесіть речі до пральні.</p></li>
+<li><i>2</i><h3>Приймання</h3><p>Оглядаємо речі, читаємо бирки, записуємо особливості й плями.</p></li>
+<li><i>3</i><h3>Обробка</h3><p>Сортуємо за кольором і тканиною. Перемо, сушимо, прасуємо.</p></li>
+<li><i>4</i><h3>Повернення</h3><p>Відправляємо повідомлення, коли все готово. Привозимо або чекаємо у пральні.</p></li>
+</ol>
+</div></section>
+
+<section id="prices"><div class="wrap">
+<h2>Прайс-лист і замовлення</h2>
+<div class="pl">
+<div>
+<div class="tb" id="tb" role="group" aria-label="Категорії"></div>
+<input class="sq" id="sq" type="search" placeholder="Знайти послугу, наприклад «куртка»" aria-label="Пошук у прайсі">
+<div id="il"></div>
+<p class="note">Ціни демонстраційні, у гривнях. Остаточну суму підтверджуємо після огляду речей.</p>
+</div>
+<aside class="rc" id="rc" aria-live="polite"></aside>
+</div>
+</div></section>
+
+<section id="special"><div class="wrap">
+<h2>Спеціальні послуги</h2>
+<div class="sp" style="margin-top:30px">
+<details><summary>Видалення плям <span>від 120 грн</span></summary><p>Працюємо з кавою, вином, жиром, чорнилом, травою. Складні плями оцінюємо після огляду.</p><button class="btn o" type="button" data-sp="Видалення плям">Запитати про послугу</button></details>
+<details><summary>Хімічне чищення <span>від 280 грн, 3–5 днів</span></summary><p>Для виробів із позначкою «тільки хімчистка». Працюємо через партнерську хімчистку.</p><button class="btn o" type="button" data-sp="Хімічне чищення">Запитати про послугу</button></details>
+<details><summary>Відновлення водовідштовхування <span>від 220 грн</span></summary><p>Для курток і пуховиків після прання. Окрема обробка спеціальним складом.</p><button class="btn o" type="button" data-sp="Відновлення водовідштовхування">Запитати про послугу</button></details>
+<details><summary>Прання штор із виїздом <span>за домовленістю</span></summary><p>Знімаємо, перемо, прасуємо й вішаємо назад. Потрібна оцінка за фото.</p><button class="btn o" type="button" data-sp="Прання штор із виїздом">Запитати про послугу</button></details>
+<details><summary>Договір для компаній <span>від 100 кг на місяць</span></summary><p>Постільна білизна, рушники, уніформа. Графік вивезення й фіксована ціна на місяць.</p><button class="btn o" type="button" data-sp="Договір для компанії">Запитати про послугу</button></details>
+</div>
+</div></section>
+
+<section id="faq" style="background:var(--w);border-top:1px solid var(--ln)"><div class="wrap">
+<h2>Часті запитання</h2>
+<div class="faq">
+<details><summary>Як ви рахуєте вагу?</summary><p>Зважуємо речі при прийманні. Вагу покажемо вам і запишемо в квитанцію.</p></details>
+<details><summary>Чи перете ви речі разом?</summary><p>Ні. Речі кожного замовлення перемо окремо, за кольором і тканиною.</p></details>
+<details><summary>Що, якщо річ пошкодилася?</summary><p>Розберемося разом. Якщо пошкодження сталося з нашої вини, компенсуємо за домовленістю.</p></details>
+<details><summary>Скільки триває замовлення?</summary><p>Стандартно 48 годин. Експрес за 24 години коштує на 30% більше.</p></details>
+<details><summary>Чи є мінімальне замовлення?</summary><p>Так, 250 гривень. Кур’єрська доставка безкоштовна від 800 гривень.</p></details>
+</div>
+</div></section>
+
+<section id="order"><div class="wrap fm">
+<div><h2>Оформлення замовлення</h2><p style="margin-top:20px;max-width:380px">Перевірте склад замовлення, залиште контакти й оберіть час. Форма демонстраційна: замовлення нікуди не надсилається.</p></div>
+<form id="form" novalidate>
+<div class="f full"><label>Ваше замовлення</label><div class="sum" id="fsum"></div></div>
+<div class="f"><label for="n">Ім’я</label><input id="n" autocomplete="name"><div class="err"></div></div>
+<div class="f"><label for="p">Телефон</label><input id="p" type="tel" inputmode="tel" placeholder="+380" autocomplete="tel"><div class="err"></div></div>
+<div class="f"><label for="dm">Як передати речі</label><select id="dm"><option value="0">Принесу сам</option><option value="1">Кур’єр забере й привезе</option></select></div>
+<div class="f"><label for="dt">Дата</label><input id="dt" type="date"><div class="err"></div></div>
+<div class="f full" id="adr"><label for="ad">Адреса</label><input id="ad" autocomplete="street-address"><div class="err"></div></div>
+<div class="f full"><label for="ms">Коментар (плями, особливості)</label><textarea id="ms" rows="3"></textarea></div>
+<div class="full"><button class="btn" type="submit">Оформити замовлення</button><div class="err" id="oerr" style="margin-top:8px"></div></div>
+<div class="okm full" id="ok" role="status"></div>
+</form>
+</div></section>
+</main>
+
+<footer id="contacts"><div class="wrap"><div class="cgr">
+<div><div class="logo" style="color:#fff;font-size:42px">lav<i style="color:var(--ink)">ka</i></div></div>
+<div><h3>Контакти</h3><p>вул. Демонстраційна, 9, Київ<br>+38 (000) 000-00-00<br>hello@lavka.example</p></div>
+<div><h3>Графік роботи</h3><table id="hrs"></table></div>
+</div><p class="small">Демонстраційний сайт для портфоліо. Ціни, адреса й контакти вигадані. Символи догляду — спрощені ілюстрації.</p></div></footer>
+<div class="mb" id="mb"><span><span style="font-size:13px;opacity:.7">До сплати</span><br><b id="mbt"></b></span><a class="btn" href="#order">Оформити</a></div>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var uah=function(v){return Math.round(v).toLocaleString('uk-UA')+' грн'};
+/* symbols */
+function sym(k,n){var s='<svg viewBox="0 0 60 60" class="sym" aria-hidden="true">',tub='<path d="M8 18h44l-6 30H14z"/><path d="M10 25q5-4 10 0t10 0t10 0t10 0"/>',cr='<path d="M6 6l48 48M54 6L6 54"/>';
+if(k==='wash')return s+tub+'<text x="30" y="42">'+n+'</text></svg>';
+if(k==='delicate')return s+tub+'<text x="30" y="42">'+n+'</text><path d="M12 55h36"/></svg>';
+if(k==='hand')return s+tub+'<path d="M24 44v-8M28 44v-10M32 44v-9M36 44v-7"/></svg>';
+if(k==='nowash')return s+tub+cr+'</svg>';
+if(k==='bleach')return s+'<path d="M30 8l24 44H6z"/></svg>';
+if(k==='tumble')return s+'<rect x="8" y="8" width="44" height="44"/><circle cx="30" cy="30" r="15"/></svg>';
+if(k==='notumble')return s+'<rect x="8" y="8" width="44" height="44"/><circle cx="30" cy="30" r="15"/>'+cr+'</svg>';
+if(k==='iron')return s+'<path d="M6 44h42q6 0 6-10L48 18H6z"/><circle cx="26" cy="31" r="2" fill="#17303b"/>'+(n>1?'<circle cx="34" cy="31" r="2" fill="#17303b"/>':'')+'</svg>';
+if(k==='noiron')return s+'<path d="M6 44h42q6 0 6-10L48 18H6z"/>'+cr+'</svg>';
+return s+'<circle cx="30" cy="30" r="22"/><text x="30" y="38">P</text></svg>'}
+$('#tsy').innerHTML=[['wash',40],['bleach'],['tumble'],['iron',2],['dry']].map(function(x){return sym(x[0],x[1])}).join('');
+var CS=[['wash',30,'Прання при 30°','Звичайне машинне прання з низькою температурою.','Перемо при 30° у звичайному режимі, за кольором.'],
+['delicate',30,'Делікатне прання при 30°','Тканина вимагає м’якого режиму й слабкого віджиму.','Делікатний режим, мінімальний віджим, окреме прання.'],
+['wash',60,'Прання при 60°','Міцні тканини, які витримують гарячу воду. Підходить для білизни.','Перемо при 60° разом із речами схожого типу.'],
+['hand',0,'Ручне прання','Машинне прання може пошкодити річ.','Перемо вручну в м’якому розчині, не викручуємо.'],
+['nowash',0,'Не прати','Прання водою заборонене.','Не приймаємо в звичайне прання. Пропонуємо хімічне чищення через партнера.'],
+['nobleach',0,'Без відбілювання','Відбілювачі пошкодять колір чи тканину.','Використовуємо м’які засоби без відбілювача.'],
+['notumble',0,'Не сушити в барабані','Барабанна сушка може посадити або деформувати річ.','Сушимо розкладеною на сушарці або за температурою кімнати.'],
+['iron',1,'Прасування, низька температура','Одна точка означає слабке нагрівання праски.','Прасуємо при низькій температурі, часто з виворіту.'],
+['noiron',0,'Не прасувати','Високі температури пошкодять тканину або принт.','Не прасуємо. За потреби відпарюємо м’яко.'],
+['dry',0,'Тільки хімчистка','Вода й машинне прання не підходять.','Передаємо до партнерської хімчистки, 3–5 днів.']];
+var cs=0;
+function drawCare(){$('#sg').innerHTML=CS.map(function(c,i){return '<button type="button" data-c="'+i+'" aria-pressed="'+(i===cs)+'" aria-label="'+c[2]+'">'+sym(c[0],c[1])+'</button>'}).join('');var c=CS[cs];$('#cd').innerHTML=sym(c[0],c[1])+'<h3>'+c[2]+'</h3><div class="row"><span>Що це означає</span>'+c[3]+'</div><div class="row"><span>Як обробляємо</span>'+c[4]+'</div>'}
+$('#sg').addEventListener('click',function(e){var b=e.target.closest('button');if(b){cs=+b.dataset.c;drawCare()}});
+/* hours */
+var now=new Date(),H=[[1,'Пн',8,21],[2,'Вт',8,21],[3,'Ср',8,21],[4,'Чт',8,21],[5,'Пт',8,21],[6,'Сб',9,19],[0,'Нд',10,18]];
+var th=H.filter(function(h){return h[0]===now.getDay()})[0],m=now.getHours()+now.getMinutes()/60;
+$('#hrs').innerHTML=H.map(function(h){return '<tr'+(h[0]===now.getDay()?' class="today"':'')+'><td>'+h[1]+'</td><td>'+h[2]+':00–'+h[3]+':00</td></tr>'}).join('');
+if(m>=th[2]&&m<th[3])$('#stt').textContent='Зараз відчинено до '+th[3]+':00';else{$('#st2').classList.add('off');$('#stt').textContent='Зараз зачинено. Відчиняємось о '+(m<th[2]?th[2]:H.filter(function(h){return h[0]===(now.getDay()+1)%7})[0][2])+':00'}
+/* data */
+var CAT=['Прання й сушіння','Прасування','Делікатна обробка','Постіль і текстиль','Для компаній'];
+var IT=[[0,'Прання, 1 кг',45,'кг',''],[0,'Прання й сушіння, 1 кг',70,'кг',''],[0,'Прання, сушіння й складання, 1 кг',85,'кг','Речі повертаємо складеними'],
+[1,'Сорочка або блуза',55,'шт',''],[1,'Брюки або спідниця',65,'шт',''],[1,'Сукня',90,'шт',''],[1,'Комплект постільної білизни',110,'комплект','Прасування без прання'],
+[2,'Делікатна обробка, 1 річ',140,'шт','Шовк, вовна, кашемір'],[2,'Светр або в’язаний виріб',160,'шт',''],[2,'Куртка або пуховик',380,'шт',''],[2,'Ковдра, 1,5-спальна',320,'шт',''],[2,'Подушка',190,'шт',''],
+[3,'Постільна білизна, комплект',180,'комплект','Прання, сушіння, складання'],[3,'Рушник',35,'шт',''],[3,'Штори, 1 м²',70,'м²',''],[3,'Плед або покривало',260,'шт',''],
+[4,'Постільна білизна для готелів',95,'комплект','Від 50 комплектів на тиждень'],[4,'Рушники для салонів, 1 кг',42,'кг',''],[4,'Уніформа',70,'шт','']].map(function(a,i){return{id:i,c:a[0],n:a[1],p:a[2],u:a[3],t:a[4]}});
+var SVC=[['Для дому','Прання за вагою, сушіння й складання. Для щоденних речей та білизни.',0],['Одяг та прасування','Сорочки, брюки, сукні. Прасуємо акуратно.',1],['Ковдри й куртки','Об’ємні та делікатні речі, які складно прати вдома.',2],['Для компаній','Салони, готелі, кафе: регулярне вивезення за договором.',4]];
+$('#sv').innerHTML=SVC.map(function(s){return '<button type="button" data-sc="'+s[2]+'"><span class="stitch"><div><h3>'+s[0]+'</h3><p>'+s[1]+'</p><b>Дивитися ціни →</b></div></span></button>'}).join('');
+$('#sv').addEventListener('click',function(e){var b=e.target.closest('[data-sc]');if(b){cat=+b.dataset.sc;drawList();$('#prices').scrollIntoView()}});
+/* price list + receipt */
+var cat=-1,qty={},ex=0,dl=0,q='';
+function drawTabs(){$('#tb').innerHTML='<button type="button" data-t="-1" aria-pressed="'+(cat<0)+'">Усі</button>'+CAT.map(function(c,i){return '<button type="button" data-t="'+i+'" aria-pressed="'+(cat===i)+'">'+c+'</button>'}).join('')}
+function drawList(){drawTabs();var h='',last=-1,n=0;IT.forEach(function(t){if((cat>=0&&t.c!==cat)||(q&&(t.n+' '+t.t).toLowerCase().indexOf(q)<0))return;n++;if(t.c!==last){h+='<div class="ch">'+CAT[t.c]+'</div>';last=t.c}
+var k=qty[t.id]||0;h+='<div class="it"><div><strong>'+esc(t.n)+'</strong>'+(t.t?'<small>'+esc(t.t)+'</small>':'')+'</div><span class="p">'+t.p+' грн / '+t.u+'</span><div class="q"><button type="button" data-m="'+t.id+'" aria-label="Менше: '+esc(t.n)+'" '+(k?'':'disabled')+'>−</button><b data-k="'+t.id+'">'+k+'</b><button type="button" data-a="'+t.id+'" aria-label="Більше: '+esc(t.n)+'">+</button></div></div>'});
+$('#il').innerHTML=n?h:'<p style="padding:30px 0;color:var(--mu)">Нічого не знайдено. Спробуйте інше слово.</p>'}
+function calc(){var sub=0,lines=[];IT.forEach(function(t){var k=qty[t.id]||0;if(k){sub+=k*t.p;lines.push([t,k])}});var exa=ex?sub*.3:0,dv=dl&&sub<800&&sub>0?120:0;return{sub:sub,lines:lines,exa:exa,dv:dv,tot:sub+exa+dv}}
+function drawRc(){var c=calc();
+$('#rc').innerHTML='<h3>Ваше замовлення</h3>'+(c.lines.length?c.lines.map(function(l){return '<div class="ln"><span>'+esc(l[0].n)+' × '+l[1]+'</span><span>'+uah(l[0].p*l[1])+'</span></div>'}).join(''):'<p class="em">Додайте послуги зі списку.</p>')+
+(c.exa?'<div class="ln"><span>Експрес, +30%</span><span>'+uah(c.exa)+'</span></div>':'')+(c.dv?'<div class="ln"><span>Кур’єр</span><span>'+uah(c.dv)+'</span></div>':'')+(dl&&c.sub>=800?'<div class="ln"><span>Кур’єр</span><span>безкоштовно</span></div>':'')+
+'<div class="tt"><span>Разом</span><span>'+uah(c.tot)+'</span></div>'+(c.sub&&c.sub<250?'<p class="note" style="color:var(--rd)">Мінімальне замовлення — 250 грн.</p>':'')+
+'<span class="lab">Термін</span><div class="opt"><button type="button" data-e="0" aria-pressed="'+!ex+'">48 годин</button><button type="button" data-e="1" aria-pressed="'+!!ex+'">Експрес, 24 год</button></div><span class="lab">Передача</span><div class="opt"><button type="button" data-d="0" aria-pressed="'+!dl+'">Принесу сам</button><button type="button" data-d="1" aria-pressed="'+!!dl+'">Кур’єр</button></div><p style="margin-top:16px"><a class="btn" href="#order">Оформити</a></p><p class="note">Демонстраційний розрахунок.</p>';
+$('#mbt').textContent=uah(c.tot);$('#mb').classList.toggle('on',c.sub>0);
+$('#fsum').textContent=c.lines.length?c.lines.map(function(l){return l[0].n+' × '+l[1]+' — '+uah(l[0].p*l[1])}).join('\n')+(c.exa?'\nЕкспрес: '+uah(c.exa):'')+(c.dv?'\nКур’єр: '+uah(c.dv):'')+'\nРазом: '+uah(c.tot):'Замовлення порожнє. Оберіть послуги в прайс-листі.'}
+$('#tb').addEventListener('click',function(e){var b=e.target.closest('button');if(b){cat=+b.dataset.t;drawList()}});
+$('#sq').addEventListener('input',function(){q=this.value.trim().toLowerCase();drawList()});
+$('#il').addEventListener('click',function(e){var a=e.target.closest('[data-a]'),m=e.target.closest('[data-m]'),id;
+if(a)id=+a.dataset.a;else if(m)id=+m.dataset.m;else return;qty[id]=Math.max(0,(qty[id]||0)+(a?1:-1));
+var row=(a||m).closest('.it');row.querySelector('[data-k]').textContent=qty[id];row.querySelector('[data-m]').disabled=!qty[id];drawRc()});
+$('#rc').addEventListener('click',function(e){var x=e.target.closest('[data-e]'),d=e.target.closest('[data-d]');if(x)ex=+x.dataset.e;if(d){dl=+d.dataset.d;$('#dm').value=dl;toggleAdr()}if(x||d)drawRc()});
+/* special */
+$('#special').addEventListener('click',function(e){var b=e.target.closest('[data-sp]');if(b){$('#ms').value='Цікавить послуга: '+b.dataset.sp+'.';$('#order').scrollIntoView()}});
+/* form */
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+$('#dt').min=iso(now);$('#dt').value=iso(now);
+function toggleAdr(){$('#adr').style.display=$('#dm').value==='1'?'':'none'}
+$('#dm').addEventListener('change',function(){dl=+this.value;toggleAdr();drawRc()});toggleAdr();
+function bad(el,m){var f=el.closest('.f');f.classList.add('bad');f.querySelector('.err').textContent=m;return false}
+function good(el){var f=el.closest('.f');f.classList.remove('bad');f.querySelector('.err').textContent=''}
+$('#form').addEventListener('submit',function(e){e.preventDefault();var ok=true,c=calc(),n=$('#n'),p=$('#p'),d=$('#dt'),a=$('#ad');[n,p,d,a].forEach(good);$('#oerr').textContent='';
+if(!c.sub){$('#oerr').textContent='Додайте хоча б одну послугу з прайс-листа.';ok=false}else if(c.sub<250){$('#oerr').textContent='Мінімальне замовлення — 250 грн.';ok=false}
+if(n.value.trim().length<2)ok=bad(n,'Вкажіть ім’я');
+if(p.value.replace(/\D/g,'').length<10)ok=bad(p,'Введіть телефон, мінімум 10 цифр');
+if(!d.value||d.value<iso(now))ok=bad(d,'Оберіть дату, не раніше сьогодні');
+if($('#dm').value==='1'&&a.value.trim().length<5)ok=bad(a,'Вкажіть адресу для кур’єра');
+var o=$('#ok');if(!ok){o.classList.remove('show');return}
+o.textContent=n.value.trim()+', дякуємо! Демонстраційне замовлення на '+uah(c.tot)+' не надіслано. У реальній пральні ми зателефонували б на '+p.value.trim()+'.';o.classList.add('show');this.reset();d.value=iso(now);qty={};ex=0;dl=0;toggleAdr();drawList();drawRc()});
+var nv=$('#nav'),bg=$('#burger');
+bg.addEventListener('click',function(){var o=nv.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+nv.addEventListener('click',function(e){if(e.target.tagName==='A'){nv.classList.remove('open');bg.setAttribute('aria-expanded','false')}});
+drawCare();drawList();drawRc();
+})();
+</script>
+</body>
+</html>
